@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dnnc3tgkfdfut"]
+
+[ext_resource type="Texture2D" uid="uid://1hs677pr27iv" path="res://assets/KevBike.png" id="1_h0qmq"]
+
+[sub_resource type="GDScript" id="GDScript_h0qmq"]
+script/source = "extends RigidBody2D
+
+
+@export var ACC = 300.0
+@export var JUMP_VELOCITY = -400.0
+@export var BREAK_VELOCITY = 0.8
+@export var TURN_SPEED = 90
+@export var FRICTION = 0.9
+@export var SPEEDLIMIT = 600.0
+@export var MASS = 200
+@export var INERTIA = 1;
+var direction = Vector2.ZERO
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	gravity_scale = 0;
+	inertia = INERTIA;
+	mass = MASS
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	var acceleration = Input.get_axis(\"Brake\",\"Accelerate\")
+	var turn = Input.get_axis(\"TurnLeft\",\"TurnRight\")
+	var face = Vector2.RIGHT.rotated(rotation)
+	state.apply_force(face * ACC * acceleration)
+	state.apply_torque(TURN_SPEED * turn)
+	
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wfq75"]
+radius = 6.0
+height = 16.666658
+
+[node name="PhysicsBike" type="RigidBody2D" unique_id=1993686325]
+script = SubResource("GDScript_h0qmq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1952783496]
+scale = Vector2(0.5941074, 0.55654323)
+texture = ExtResource("1_h0qmq")
+
+[node name="MBCL" type="CollisionShape2D" parent="." unique_id=2006548369]
+scale = Vector2(5.360002, 0.60000026)
+shape = SubResource("CapsuleShape2D_wfq75")

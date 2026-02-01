@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://burkn61jfuw3m"]
+
+[ext_resource type="Texture2D" uid="uid://1hs677pr27iv" path="res://assets/KevBike.png" id="1_uogcr"]
+[ext_resource type="Script" uid="uid://3084obd81dej" path="res://scripts/motorcycle.gd" id="1_xey2u"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3k4v6"]
+radius = 6.0
+height = 16.666658
+
+[node name="Motorcycle" type="CharacterBody2D" unique_id=125456017]
+script = ExtResource("1_xey2u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=475440748]
+scale = Vector2(0.5941074, 0.55654323)
+texture = ExtResource("1_uogcr")
+
+[node name="MBCL" type="CollisionShape2D" parent="." unique_id=1875681576]
+scale = Vector2(5.360002, 0.60000026)
+shape = SubResource("CapsuleShape2D_3k4v6")
