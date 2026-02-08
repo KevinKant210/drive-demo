@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://2ixhcg5bm5k6"]
 
 [ext_resource type="Script" uid="uid://dci8xyv4or5j2" path="res://scripts/walls.gd" id="2_tm3qm"]
+[ext_resource type="PackedScene" uid="uid://dnnc3tgkfdfut" path="res://scenes/physics_bike.tscn" id="3_xkm8s"]
 [ext_resource type="PackedScene" uid="uid://burkn61jfuw3m" path="res://scenes/motorcycle.tscn" id="3_yyirk"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lajc7"]
-load_path = "res://.godot/imported/tilemap_packed.png-907951841c61af55ea71b4ee12481ea9.ctex"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3vi7k"]
 texture = SubResource("CompressedTexture2D_lajc7")
@@ -433,13 +433,11 @@ texture = SubResource("CompressedTexture2D_lajc7")
 8:0/0 = 0
 9:0/0 = 0
 10:0/0 = 0
-8:1/size_in_atlas = Vector2i(7, 1)
 8:1/0 = 0
 11:0/0 = 0
 12:0/0 = 0
 13:0/0 = 0
 14:0/0 = 0
-15:0/size_in_atlas = Vector2i(1, 3)
 15:0/0 = 0
 14:2/0 = 0
 13:2/0 = 0
@@ -469,3 +467,10 @@ position = Vector2(571, 729)
 ACC = 500.0
 TURN_SPEED = 1000
 FRICTION = 1.0
+TURN_RADIUS = 200.0
+
+[node name="PhysicsBike" parent="." unique_id=926473920 instance=ExtResource("3_xkm8s")]
+visible = false
+position = Vector2(772, 746)
+gravity_scale = 0.0
+ACCELERATION = 2
