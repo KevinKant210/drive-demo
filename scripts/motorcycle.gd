@@ -20,8 +20,6 @@ func _physics_process(delta: float) -> void:
 	var frictionActual = FRICTION
 	var turnRate = TURN_SPEED
 	if Input.is_action_pressed("Drift"):
-		turnRate = TURN_SPEED * 2
-		print("Drifting")
 		frictionActual = FRICTION * 0.5
 	else:
 		frictionActual = FRICTION
@@ -34,17 +32,24 @@ func _physics_process(delta: float) -> void:
 	
 	var accSum = ACC * delta;
 	
-	if accelerate:
-		velocity += Vector2.RIGHT.rotated(rotation) * ACC * delta * accelerate
+	if Input.is_action_pressed("Drift"):
+		# We should make the car brake and also allow for rotation
+		if turn:
+		# rotate the bike 
+			rotation += deg_to_rad(TURN_SPEED * turn * delta * 2)
+	else:
+		if turn:
+			velocity += Vector2.RIGHT.rotated(rotation + deg_to_rad(90)) * turnRate * delta * turn
+		if accelerate:
+			velocity += Vector2.RIGHT.rotated(rotation) * ACC * delta * accelerate
+		rotation += deg_to_rad(TURN_SPEED * turn * delta)
 	# else:
 	# 	velocity.y = move_toward(velocity.y * FRICTION, 0, accSum)
-	if turn:
-		velocity += Vector2.RIGHT.rotated(rotation + deg_to_rad(90)) * turnRate * delta * turn
+
 
 	
 	velocity = lerp(velocity, Vector2.ZERO, frictionActual * delta)
 	
-	rotation = lerp_angle(rotation, velocity.angle(), 0.8)
 	
 	
 

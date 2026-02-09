@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://burkn61jfuw3m" path="res://scenes/motorcycle.tscn" id="3_yyirk"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lajc7"]
-load_path = "res://.godot/imported/tilemap_packed.png-907951841c61af55ea71b4ee12481ea9.ctex"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3vi7k"]
 texture = SubResource("CompressedTexture2D_lajc7")
@@ -433,13 +432,11 @@ texture = SubResource("CompressedTexture2D_lajc7")
 8:0/0 = 0
 9:0/0 = 0
 10:0/0 = 0
-8:1/size_in_atlas = Vector2i(7, 1)
 8:1/0 = 0
 11:0/0 = 0
 12:0/0 = 0
 13:0/0 = 0
 14:0/0 = 0
-15:0/size_in_atlas = Vector2i(1, 3)
 15:0/0 = 0
 14:2/0 = 0
 13:2/0 = 0
@@ -467,5 +464,5 @@ tile_set = SubResource("TileSet_v6avs")
 [node name="Motorcycle" parent="." unique_id=125456017 instance=ExtResource("3_yyirk")]
 position = Vector2(571, 729)
 ACC = 500.0
-TURN_SPEED = 1000
+TURN_SPEED = 100
 FRICTION = 1.0
